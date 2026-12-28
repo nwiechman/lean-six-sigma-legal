@@ -1,11 +1,11 @@
-# Release status: December 20, 2026
+# Release status: December 28, 2026
 
 This page is not a store release announcement or a security certification.
 
 ## Android release
 
 Pro Unlock is a one-time Google Play purchase. Customers changing Android
-phones can [restore their purchase](index.html#restore-pro) with the original
+phones can [restore their purchase](https://nwiechman.github.io/lean-six-sigma-legal/#restore-pro) with the original
 Google Play account through Settings > Pro Unlock > Restore. RevenueCat handles
 verification and restoration.
 
@@ -28,11 +28,27 @@ procedures. Do not mark a workspace migrated by hand or delete its snapshots
 to bypass the check. New workspaces are unaffected.
 
 Before trusting a deployment with restricted records, test it with two
-unrelated member identities using the [provider setup](provider-setup.html)
+unrelated member identities using the [provider setup](https://nwiechman.github.io/lean-six-sigma-legal/provider-setup.html)
 checklist. Permissions cannot recall copies a member has already downloaded,
 exported or backed up.
 
 The mobile app retains private cloud backups and Team Workspaces. Database administrators should review historical personal-vault memberships and invitations from earlier releases.
+
+## December 28 Firebase backups
+
+The Firebase kit now stores private backups of up to 12 MB, and team items
+above 1 MB. Earlier kits put a whole backup into one Firestore document, which
+holds no more than 1 MiB, so larger backups failed. This is kit revision 2.
+From the next app version, the app asks the owner of a Firebase server once to
+update it with the
+[update steps](provider_servers/firebase/README.md#update-a-deployed-server).
+Backups that an earlier kit saved stay readable, but an earlier kit cannot read
+what this one saves, so do not go back to one. Supabase and MySQL servers need
+no change.
+
+On December 28 a clean `npm ci`, `npm run check`, `npm run build` and
+`npm audit` reported no known vulnerabilities, and the 25 emulator tests
+passed. The new kit has not been tried on a hosted Firebase project yet.
 
 ## December 20 server update reminders
 
@@ -89,8 +105,7 @@ disposable MySQL integration test passed against this source.
 
 - Server-side item permissions for team workspaces on Supabase, Firebase and
   MySQL.
-- The Firebase and MySQL kits remove members and withdraw invitations, so
-  paired-device revocation also works there.
+- The Firebase and MySQL kits remove members and withdraw invitations.
 - MySQL databases created from the September 16 kit upgrade with
   [`upgrade.sql`](provider_servers/mysql/upgrade.sql).
 - Supabase owners run the app's latest SQL + RLS script again after each app
@@ -98,11 +113,11 @@ disposable MySQL integration test passed against this source.
 
 ## Documentation and previews
 
-- [Privacy policy](privacy.html) and [terms](terms.html) reflect the mobile-only release, without personal device pairing or publisher account sign-in.
-- [Data-deletion requests](privacy.html#account-deletion) are handled by email.
-- [Provider setup](provider-setup.html) covers current backup and team providers.
-- [Historical October 21 UI preview](release-preview/2026-10-21/index.html) is a dated record of the previous release.
-- [Historical September preview](release-preview/2026-09-23/README.md) is a dated record.
+- [Privacy policy](https://nwiechman.github.io/lean-six-sigma-legal/privacy.html) and [terms](https://nwiechman.github.io/lean-six-sigma-legal/terms.html) reflect the mobile-only release, without personal device pairing or publisher account sign-in.
+- [Data-deletion requests](https://nwiechman.github.io/lean-six-sigma-legal/privacy.html#account-deletion) are handled by email.
+- [Provider setup](https://nwiechman.github.io/lean-six-sigma-legal/provider-setup.html) covers current backup and team providers.
+- [Earlier design, October 21](https://nwiechman.github.io/lean-six-sigma-legal/release-preview/2026-10-21/index.html) is a dated record of the previous release.
+- [Earlier design, September 23](release-preview/2026-09-23/README.md) is a dated record.
 
 ## October 21 verification
 

@@ -5,7 +5,7 @@ sync for the app. They are not a managed service or a guarantee of production
 security. Keep a tested backup and validate authorization on a staging instance
 before storing real work.
 
-## Team permissions (updated November 5, 2026)
+## Team permissions
 
 Team workspaces use team record protocol 2: each team item is stored on its
 own, and the server checks its read, edit, delete and access-grant permissions

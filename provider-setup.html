@@ -27,7 +27,7 @@
       <aside class="legal-summary" aria-label="Page summary">
         <p class="eyebrow">DATABASE SETUP</p>
         <h1>Choose your sync provider</h1>
-        <p class="effective">Updated December 24, 2026</p>
+        <p class="effective">Updated December 28, 2026</p>
         <p>
           Your own work and your teams can use Supabase, Firebase, the
           bundled MySQL gateway, or another compatible HTTPS service. Supabase
@@ -119,6 +119,13 @@
             minutes. An already issued URL remains usable until it expires,
             even if the device is revoked during that interval.
           </p>
+          <p>
+            When an update of the app needs a newer kit, the app says so. Back up
+            Firestore and Storage, then follow the kit's
+            <a href="https://github.com/nwiechman/lean-six-sigma-legal/blob/main/provider_servers/firebase/README.md#update-a-deployed-server" target="_blank" rel="noopener noreferrer">update steps</a>.
+            A kit from before December 28, 2026 cannot store a private backup
+            above about 1 MB. The current kit stores up to 12 MB.
+          </p>
           <p><a href="https://console.firebase.google.com/" target="_blank" rel="noopener noreferrer">Open Firebase Console</a> &middot; <a href="https://firebase.google.com/docs/auth/web/anonymous-auth" target="_blank" rel="noopener noreferrer">Anonymous Auth guide</a> &middot; <a href="https://firebase.google.com/docs/functions/get-started" target="_blank" rel="noopener noreferrer">Functions guide</a> &middot; <a href="https://firebase.google.com/docs/storage/faqs-storage-changes-announced-sept-2024" target="_blank" rel="noopener noreferrer">Storage billing requirements</a></p>
         </section>
 
@@ -144,6 +151,9 @@
             and access-grant permissions.
           </p>
           <p>
+            When an update of the app needs a newer kit, the app says so. The
+            kit's README has the
+            <a href="https://github.com/nwiechman/lean-six-sigma-legal/blob/main/provider_servers/mysql/README.md#update-a-deployed-server" target="_blank" rel="noopener noreferrer">update steps</a>.
             Upgrading an existing installation does not rerun
             <code>schema.sql</code> automatically: database initialization applies
             only to a new volume. Back up the database and attachments, review

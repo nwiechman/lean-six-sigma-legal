@@ -128,7 +128,8 @@ Those still need staging/deployed verification.
 
 ## Dependency security maintenance
 
-The lockfile includes the November 6, 2026 request-parser security updates.
+The lockfile includes the November 6, 2026 request-parser security updates and
+the patched indirect dependencies of December 20, 2026.
 The scoped `google-gax > rimraf` override pins `rimraf` 6.1.4 to remove its
 older vulnerable glob/minimatch dependencies. Rimraf 6 requires Node 20 or
 newer, compatible with this provider's Node 22 runtime; its named-export API

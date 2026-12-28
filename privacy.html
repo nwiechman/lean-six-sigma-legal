@@ -27,7 +27,7 @@
       <aside class="legal-summary" aria-label="Document summary">
         <p class="eyebrow">LEGAL DOCUMENT</p>
         <h1>Privacy Policy</h1>
-        <p class="effective">Updated December 25, 2026</p>
+        <p class="effective">Updated December 28, 2026</p>
         <p>
           This policy explains how the Lean Six Sigma Toolbox Android app stores,
           transmits, shares, protects, and deletes information.
@@ -65,7 +65,7 @@
           <h2><span>02</span> Information stored on your device</h2>
           <p>The App may store the following in app-private local storage:</p>
           <ul>
-            <li>Projects, workspaces, notes, meetings, comments, AI conversations, action plans, charts, calculations, analyses, data sets, examples, and preferences.</li>
+            <li>Projects, workspaces, notes, meetings, comments, AI conversations, action plans, charts, calculations, analyses, data sets, quizzes and quiz results, examples, and preferences.</li>
             <li>Documents, images, audio recordings, exports, and other files that you import, capture, record, or create.</li>
             <li>A display name, selected industry, belt level, interface preferences, and local sync status.</li>
             <li>A small, redacted diagnostic history when the App encounters an error.</li>
@@ -104,7 +104,9 @@
             calculations, analyses, data sets, activity notifications,
             permissions, file-transfer records, and related metadata. Personal
             cloud backups also include eligible AI conversations, earlier turns,
-            action plans and their progress, and conversation deletion markers.
+            action plans and their progress, and conversation deletion markers,
+            as well as quiz results, quizzes you imported, and your App settings
+            without keys or other secrets.
             Team-linked chats stay outside personal cloud backups. Private
             attachment or media bytes may also be uploaded when you enable
             private file backup or sharing with authorized workspace members.
@@ -135,9 +137,11 @@
             retention, logs, backups, and member access.
           </p>
           <p>
-            If a team database is temporarily unavailable and you choose to
-            continue, pending work may be stored locally until the connection is
-            restored. Your projects, notes, charts, calculations, media, and
+            If a team database cannot be reached, the App keeps your changes on
+            the device and sends them when the connection is back. If you choose
+            a folder for it, the App also writes a readable copy of the waiting
+            changes there, and removes that copy after they are sent. Your
+            projects, notes, charts, calculations, media, and
             other work data are not sent to the publisher's entitlement service;
             they remain local or are sent to the database you or your
             organization configured.
@@ -153,10 +157,11 @@
             upload media bytes and verification metadata to configured provider storage.
           </p>
           <p>
-            In Settings &gt; Legal &amp; privacy &gt; Cloud privacy, you can
+            In Settings &gt; Security &amp; privacy &gt; Cloud privacy, you can
             mark individual saved projects, charts, calculations, notes, meetings,
             data sets, analyses, board items, attachments, AI conversations and
-            other work as device-only, or default new work to device-only.
+            other work as device-only, keep all work of a tool on the device, or
+            default new work to device-only.
             Device-only work and records belonging to a device-only project
             are excluded from the App's cloud synchronization. They are also
             excluded from automatically assembled AI project context. Changing
@@ -243,8 +248,9 @@
             an action plan, or delete the conversation. Completion notifications use generic text,
             not your prompt or response, and follow your notification settings.
             Android uses a temporary foreground-service notification and wake
-            lock during the request. Fully exiting or force-stopping may
-            interrupt an unfinished request.
+            lock during the request. Transcribing or summarizing a recording
+            can continue in the same way while the App is in the background.
+            Fully exiting or force-stopping may interrupt an unfinished request.
           </p>
         </section>
 
@@ -282,7 +288,7 @@
           <ul>
             <li><strong>Camera:</strong> used only for user-initiated data capture, document capture, invite scanning, or credential scanning.</li>
             <li><strong>Microphone:</strong> used only for user-initiated audio notes and meeting recordings when compatible hardware is available. A recording you start goes on while the App is in the background or your device is locked, until you stop it. Your device shows that the microphone is in use.</li>
-            <li><strong>Notifications:</strong> used for reminders, sync status, team-workspace activity, AI completion, and what happens to a recording while the App is in the background. Android also shows required foreground-service notifications while a recording runs and while generating an AI tab response.</li>
+            <li><strong>Notifications:</strong> used for reminders, sync status, team-workspace activity, AI completion, and what happens to a recording while the App is in the background. Android also shows required foreground-service notifications while a recording runs, while an AI tab response is generated, and while a recording is transcribed or summarized.</li>
             <li><strong>Files and media:</strong> used for documents, attachments, exports, downloads, and backup locations you select.</li>
           </ul>
           <p>
@@ -316,10 +322,13 @@
           <p>
             Settings &gt; Demos &amp; data &gt; Clear data removes selected
             personal work and associated local attachments, and offers removal
-            of imported source documents. It keeps settings, saved connections,
+            of imported source documents. A workspace is cleared with its AI
+            conversations; clearing Personal also removes quiz results and
+            imported quizzes. Clear data keeps settings, saved connections,
             and protected credentials, and does not clear active Team Workspace
             data. Personal deletions can propagate to your configured cloud backup.
-            Diagnostics have a separate clear control in Legal &amp; privacy.
+            Diagnostics have a separate clear control in Settings &gt;
+            Security &amp; privacy &gt; Local diagnostics.
             Uninstalling may remove app-private work data, but operating-system
             backups or platform credential stores can retain information.
             Uninstalling is not a complete

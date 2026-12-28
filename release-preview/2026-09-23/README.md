@@ -1,6 +1,8 @@
-# Current UI preview
+# Earlier design - September 23, 2026
 
-September 23, 2026 release candidate. [Release limitations](../../RELEASE_STATUS.md).
+This is the app as it looked in the release candidate of September 23, 2026.
+The design has changed since, so do not use these images for a store listing.
+See [release status](../../RELEASE_STATUS.md).
 
 These images show real app widgets using fictional demo data in an isolated
 Flutter test renderer. They are not native release-binary or physical-device
@@ -26,4 +28,3 @@ the AI output shown is a seeded example. No customer data or credentials appear.
 
 Clean desktop renders are 1920 x 1080; phone renders are 1080 x 1920.
 Duo artwork is 2560 x 1440 and is not a phone screenshot-slot image.
-Store upload and final signed-build parity review remain separate publisher steps.

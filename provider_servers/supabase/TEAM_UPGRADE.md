@@ -7,28 +7,30 @@ It is not a publisher licensing migration and not a Personal Connection
 migration. Anonymous Auth is still used: each installation has an authenticated
 identity, and the server checks its membership and item permissions.
 
-If your publisher project only verifies Pro/connected-device licenses, leave
-it alone. If you deliberately also store team data there, those team tables
+If a project only verifies Pro purchases, as the app publisher's does, leave it
+alone. If you deliberately also store team data there, those team tables
 need this upgrade. Separate projects are preferable. Firebase, MySQL and Custom
 HTTPS need their own server updates; this PostgreSQL script does not fix them.
 
 ## Identify, back up, upgrade
 
-1. In Settings > Team Workspaces > database resources, use **Check team schema**.
-   Copy the read-only query into the intended project's Supabase SQL Editor.
+1. In the app, open the team under **Settings > Team Workspaces**. Under
+   **Database setup and resources**, choose **Check the team tables**, then
+   **Copy SQL**. Paste the query, which only reads, into the intended project's
+   Supabase SQL Editor and run it.
    `team_tables_present = false` means the default team schema is absent, not
    that you should install it into a publisher-only database. Custom table
    installations need an administrator to check their corresponding tables.
 2. Back up the team database, private Storage files and device-local app data.
    Use a staging copy first. Pause team sync on all devices during the upgrade.
-3. In the same settings section choose **View full SQL + RLS**, then **Copy SQL**.
+3. In the same settings section choose **Table setup SQL**, then **Copy SQL**.
    Run the entire script as the SQL Editor's database administrator in the team
    data project. Re-running it preserves records and installs current functions
    and policies. Never use `provider_servers/mysql/schema.sql` in Supabase.
 4. Keep Anonymous Sign-Ins enabled. Keep `six-sigma-shared-files` private
    (**Public bucket off**), with the supplied policies. Do not add allow-all
    policies, give clients service keys, or disable RLS to make a test pass.
-5. Run the read-only check again. All four booleans should now be true, but this
+5. Run the first query again. All four booleans should now be true, but this
    is only a structural check, not proof of function contents or security.
 6. Run this administrator-only inventory:
 
@@ -48,15 +50,6 @@ Fresh workspaces with **zero legacy snapshots** need no data migration. Update
 every client, test connection, and run the role tests below. Existing protocol 2
 workspaces keep their records. Only workspaces with old snapshots and no
 reviewed migration need the next section.
-
-Developers can export the exact scripts without opening the app:
-
-```powershell
-dart run tool/export_team_sql.dart
-```
-
-This writes `build/provider_sql/team_check.sql` and `team_setup.sql`, generated
-from the same source as Settings. It does not connect to any database.
 
 ## Recover an old workspace
 
@@ -133,11 +126,9 @@ Use at least an owner, a non-owner member and an unrelated identity:
 - A member cannot edit/delete a denied item or grant themselves permission by
   changing JSON, `creatorId`, `userId`, or the requested record revision.
 - An allowed edit syncs both directions; a stale edit conflicts, not overwrites.
-- Removing a member blocks subsequent reads and writes. Use the app's coordinated
-  device revocation when Personal Connection and teams live on separate servers.
+- Removing a member blocks subsequent reads and writes.
 - Old snapshot endpoints and direct record-table access remain blocked.
-- Personal Connection pairing and publisher Pro verification still work.
+- Personal Connection backups still work.
 
 Revocation cannot erase copies someone already downloaded. Local PostgreSQL
 tests are not proof that a hosted project or a store-signed client was upgraded.
-Do not treat a packaging override as security clearance or store approval.
