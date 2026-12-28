@@ -40,7 +40,7 @@ Personal cloud backup and team membership remain separate provider grants. The c
 - [Custom HTTPS](custom/README.md): implement the [protocol](../provider_protocol/README.md)
   and its [OpenAPI contract](../provider_protocol/openapi.yaml).
 
-Read the [provider setup guide](https://nealw1993.github.io/lean-six-sigma-legal/provider-setup.html)
+Read the [provider setup guide](https://nwiechman.github.io/lean-six-sigma-legal/provider-setup.html)
 for the app-side steps. Download this repository's ZIP or clone it, then work
 inside the selected kit directory. Example configuration files contain only
 placeholders. Generate your own values; never publish populated `.env`,

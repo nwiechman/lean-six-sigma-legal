@@ -33,7 +33,7 @@
           bundled MySQL gateway, or another compatible HTTPS service. Supabase
           is the shortest way.
         </p>
-        <a class="button" href="https://github.com/NealW1993/lean-six-sigma-legal/tree/main/provider_servers" target="_blank" rel="noopener noreferrer">Open server kits</a>
+        <a class="button" href="https://github.com/nwiechman/lean-six-sigma-legal/tree/main/provider_servers" target="_blank" rel="noopener noreferrer">Open server kits</a>
         <nav class="section-nav" aria-label="Choose a provider">
           <a href="#supabase">Supabase</a>
           <a href="#firebase">Firebase</a>
@@ -100,7 +100,7 @@
           <ol>
             <li>Create a Firebase project and enable Anonymous Authentication. Deployment of this kit's Cloud Function and use of Cloud Storage require the Blaze pay-as-you-go plan with billing linked. Review costs and configure billing alerts; this is not an unlimited free hosted service.</li>
             <li>Create Firestore and Cloud Storage in the same project.</li>
-            <li>Download the <a href="https://github.com/NealW1993/lean-six-sigma-legal/tree/main/provider_servers/firebase" target="_blank" rel="noopener noreferrer">Firebase server kit</a>.</li>
+            <li>Download the <a href="https://github.com/nwiechman/lean-six-sigma-legal/tree/main/provider_servers/firebase" target="_blank" rel="noopener noreferrer">Firebase server kit</a>.</li>
             <li>Use Node.js 22 and Firebase CLI. Set <code>SIX_SIGMA_CLIENT_KEY</code> to this project's Firebase Web API key. Generate a separate cryptographically random <code>SIX_SIGMA_SETUP_TOKEN</code> of at least 32 bytes for owner setup. Do not reuse either value as the other.</li>
             <li>From the kit root, deploy the Function, Firestore rules, and Storage rules. Direct client access is denied; only the Admin Function handles data.</li>
             <li>In the app choose Firebase, paste the deployed <code>sixSigmaApi</code> URL and the Web API key from Project settings &gt; General. To create a team, also enter the <code>SIX_SIGMA_SETUP_TOKEN</code>, which the app calls the setup secret.</li>
@@ -126,7 +126,7 @@
           <h2><span>04</span> MySQL</h2>
           <p>
             The mobile app never connects to port 3306. Deploy the
-            <a href="https://github.com/NealW1993/lean-six-sigma-legal/tree/main/provider_servers/mysql" target="_blank" rel="noopener noreferrer">Deno/MySQL server kit</a>
+            <a href="https://github.com/nwiechman/lean-six-sigma-legal/tree/main/provider_servers/mysql" target="_blank" rel="noopener noreferrer">Deno/MySQL server kit</a>
             and put its port 8080 behind an HTTPS reverse proxy.
           </p>
           <ol>
@@ -159,7 +159,7 @@
           <h2><span>05</span> Custom HTTPS provider</h2>
           <p>
             Implement the
-            <a href="https://github.com/NealW1993/lean-six-sigma-legal/tree/main/provider_protocol" target="_blank" rel="noopener noreferrer">Sync Protocol v1 OpenAPI contract</a>.
+            <a href="https://github.com/nwiechman/lean-six-sigma-legal/tree/main/provider_protocol" target="_blank" rel="noopener noreferrer">Sync Protocol v1 OpenAPI contract</a>.
             The provider may use PostgreSQL, SQL Server, MongoDB, DynamoDB,
             Firebase, MySQL, or another durable store, but it must preserve the
             protocol's authorization behavior.
@@ -196,14 +196,14 @@
             hosted server has been updated or independently security-audited.
             Deploy the matching script or kit and test it before use. Custom
             providers must implement the same checks. See the
-            <a href="https://github.com/NealW1993/lean-six-sigma-legal/blob/main/RELEASE_STATUS.md" target="_blank" rel="noopener noreferrer">release and security status</a>
+            <a href="https://github.com/nwiechman/lean-six-sigma-legal/blob/main/RELEASE_STATUS.md" target="_blank" rel="noopener noreferrer">release and security status</a>
             for remaining validation and migration work.
           </p>
           <p>
             A workspace that already holds team snapshots from an earlier version
             stops syncing until an administrator reviews that data. Supabase
             administrators can follow the
-            <a href="https://github.com/NealW1993/lean-six-sigma-legal/blob/main/provider_servers/supabase/TEAM_UPGRADE.md" target="_blank" rel="noopener noreferrer">reviewed team database upgrade</a>
+            <a href="https://github.com/nwiechman/lean-six-sigma-legal/blob/main/provider_servers/supabase/TEAM_UPGRADE.md" target="_blank" rel="noopener noreferrer">reviewed team database upgrade</a>
             using the latest App's full SQL + RLS script. Firebase and MySQL legacy
             snapshot recovery still require a separately reviewed procedure.
             Do not mark a workspace migrated by hand or delete its snapshots to

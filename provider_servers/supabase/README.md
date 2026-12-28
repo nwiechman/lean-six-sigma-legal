@@ -82,5 +82,5 @@ Personal Connection or Team Workspace database, and must not receive the
 publisher's secrets. Your work-data database is not the publisher's license
 database.
 
-See the [full provider setup guide](https://nealw1993.github.io/lean-six-sigma-legal/provider-setup.html#supabase)
+See the [full provider setup guide](https://nwiechman.github.io/lean-six-sigma-legal/provider-setup.html#supabase)
 and [Supabase RLS documentation](https://supabase.com/docs/guides/database/postgres/row-level-security).
