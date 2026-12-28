@@ -1,47 +1,16 @@
-// Real gateway handler + Auth/Firestore emulators, never a hosted project.
+// Who may read and change what, through the real gateway handler.
 const assert = require('node:assert/strict');
 const {before, after, test} = require('node:test');
 const {randomUUID, createHash} = require('node:crypto');
-const project = process.env.GCLOUD_PROJECT;
-assert.match(project || '', /^demo-/, 'Use a demo-* emulator project');
-for (const key of ['FIREBASE_AUTH_EMULATOR_HOST', 'FIRESTORE_EMULATOR_HOST']) {
-  assert.match(process.env[key] || '', /^127\.0\.0\.1:\d+$/, `${key} must be loopback`);
-}
-assert.ok(!process.env.GOOGLE_APPLICATION_CREDENTIALS, 'Do not use live credentials');
-process.env.SIX_SIGMA_CLIENT_KEY = 'local-emulator-client-only';
-process.env.SIX_SIGMA_SETUP_TOKEN = 'local-emulator-setup-only';
-const {sixSigmaApi} = require('../lib/firebase/functions/src/index.js');
-const {getFirestore} = require('firebase-admin/firestore');
 const {getAuth} = require('firebase-admin/auth');
-const {getApps, deleteApp} = require('firebase-admin/app');
-const express = require('express');
-const db = getFirestore();
-let server, base, owner, member, outsider;
+const gateway = require('./emulator_gateway.cjs');
+const {db, identity} = gateway;
+let owner, member, outsider;
 const workspace = `qc-${randomUUID()}`;
 const workspaceRef = db.collection('workspaces').doc(workspace);
 
-async function identity() {
-  const response = await fetch(`http://${process.env.FIREBASE_AUTH_EMULATOR_HOST}/identitytoolkit.googleapis.com/v1/accounts:signUp?key=emulator-only`, {
-    method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({returnSecureToken: true}),
-  });
-  assert.equal(response.status, 200);
-  const value = await response.json();
-  return {uid: value.localId, token: value.idToken};
-}
-
-async function api(who, operation, data = {}, status = 200, code) {
-  const response = await fetch(base, {
-    method: 'POST', headers: {'Content-Type': 'application/json',
-      'X-Six-Sigma-Client-Key': process.env.SIX_SIGMA_CLIENT_KEY,
-      ...(who ? {Authorization: `Bearer ${who.token}`} : {})},
-    body: JSON.stringify({protocol: 'lean-six-sigma-sync', version: 1, operation,
-      data: {workspace_id: workspace, ...data}}),
-  });
-  const value = await response.json();
-  assert.equal(response.status, status, `${operation}: ${JSON.stringify(value)}`);
-  if (code) assert.equal(value.code, code);
-  return value.data;
-}
+const api = (who, operation, data = {}, status = 200, code) =>
+  gateway.api(who, operation, {workspace_id: workspace, ...data}, status, code);
 
 async function join(who, data = {}) {
   const hash = createHash('sha256').update(randomUUID()).digest('hex');
@@ -52,12 +21,7 @@ async function join(who, data = {}) {
 }
 
 before(async () => {
-  const app = express();
-  app.use(express.json({limit: '13mb'}));
-  app.post('/api', sixSigmaApi);
-  server = app.listen(0, '127.0.0.1');
-  await new Promise(resolve => server.once('listening', resolve));
-  base = `http://127.0.0.1:${server.address().port}/api`;
+  await gateway.start();
   owner = await identity(); member = await identity(); outsider = await identity();
   await api(owner, 'initialize_workspace', {workspace_name: 'QC team', display_name: 'Owner',
     setup_token: process.env.SIX_SIGMA_SETUP_TOKEN});
@@ -67,11 +31,7 @@ before(async () => {
   ]});
 });
 
-after(async () => {
-  if (server) await new Promise(resolve => server.close(resolve));
-  await db.terminate();
-  for (const app of getApps()) await deleteApp(app);
-});
+after(gateway.stop);
 
 test('capabilities report the kit revision the app checks before asking for an update', async () => {
   const capabilities = await api(null, 'capabilities');
@@ -141,10 +101,7 @@ test('members cannot change another member or read Firestore directly', async ()
   await api(member, 'remove_workspace_member', {member_user_id: owner.uid}, 403, 'owner_required');
   await api(member, 'set_member_invite_permission', {member_user_id: member.uid, can_invite: true}, 403, 'owner_required');
   for (const who of [owner, member, outsider]) {
-    const response = await fetch(`http://${process.env.FIRESTORE_EMULATOR_HOST}/v1/projects/${project}/databases/(default)/documents/workspaces/${workspace}/records_v2/private-notes`, {
-      headers: {Authorization: `Bearer ${who.token}`},
-    });
-    assert.equal(response.status, 403);
+    assert.equal(await gateway.directRead(who, `workspaces/${workspace}/records_v2/private-notes`), 403);
   }
 });
 

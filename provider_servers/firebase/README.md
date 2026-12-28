@@ -63,6 +63,16 @@ updated. To update:
 5. In the app, select **Check again**. The function reports the kit revision
    it runs, and the reminder clears when it is current.
 
+Since kit revision 2, a private backup is stored as compressed text, and so is
+a team item that Firestore cannot take as fields. What does not fit into one
+document lies in the `parts` collection below it. In the Firebase console this
+text cannot be read; the app and the function read it. Backups that an earlier
+kit saved stay readable, and each changes to the new form when its device syncs
+again.
+
+Do not go back to an earlier kit afterwards: it cannot read the new form. If you
+have to, restore the Firestore backup from step 1 as well.
+
 ## Before enabling cloud connections
 
 1. In Settings > Personal Connection, connect and test personal backup.
@@ -98,8 +108,8 @@ debug logging can otherwise record inherited environment variables. In
 particular, never pass `DEBUG`, app passwords, API keys or service-account
 credentials into the CLI test process.
 
-The test refuses non-demo projects, non-loopback emulator hosts and service
-account credential files. It uses synthetic identities and the actual HTTPS
+The tests refuse non-demo projects, non-loopback emulator hosts and service
+account credential files. They use synthetic identities and the actual HTTPS
 handler against Auth and Firestore emulators, including the deployed deny-all
 Firestore rules. No login or cloud project is needed. Keep the `demo-` prefix;
 do not substitute your live project ID. Ports 19899, 19880, 19800 and 19801
@@ -108,9 +118,12 @@ must be available. The CLI shuts the emulators down on completion.
 Coverage includes all seven restricted item families, read-only membership,
 forged permissions/ownership, stale revisions, direct Firestore access denial,
 legacy snapshot quarantine, private-file URL denial, one-time invitations,
-paired principals, member revocation and disabled Auth users. These tests do
-not validate production token signing, Cloud Functions IAM, Storage byte
-transfer, previously issued signed URLs, or a signed mobile client.
+paired principals, member revocation and disabled Auth users. It also includes
+private backups of up to 12 MB, smaller ones that replace them, content that
+Firestore takes no fields for, reading during a save, backups from earlier kits,
+and large team items. These tests do not validate production token signing,
+Cloud Functions IAM, Storage byte transfer, previously issued signed URLs, or a
+signed mobile client. Nor does the emulator apply every Firestore limit.
 Those still need staging/deployed verification.
 
 ## Dependency security maintenance

@@ -16,7 +16,9 @@ A conforming provider must:
 7. Return method- and object-scoped attachment URLs that expire within 15
    minutes, or proxy verified bytes through the endpoint.
 8. Apply request-size limits, rate limits, secret-redacting logs, backups, and
-   tested restore procedures.
+   tested restore procedures. Leave room for
+   [private backups](../../provider_protocol/README.md#private-backups) of up
+   to 12 MB, and return them unchanged.
 9. Never expose database credentials, private signing keys, administrative
    tokens, or other users' refresh tokens to the app.
 10. Store and authorize team items one by one, as the protocol's

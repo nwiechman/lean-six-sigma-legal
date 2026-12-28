@@ -32,6 +32,7 @@ paths:
         '401': {description: Missing or invalid device identity.}
         '403': {description: Authenticated but not authorized for the vault/workspace.}
         '409': {description: "Invite consumed, owner conflict, duplicate membership, or a team record changed since its baseRevision."}
+        '413': {description: "The backup or the changes are larger than the server takes. Accept private backups of up to 12 MB."}
         '426': {description: "Legacy shared snapshot operation (push_shared_snapshot or pull_shared_snapshots). Team data uses push_shared_records and pull_shared_records."}
 components:
   securitySchemes:

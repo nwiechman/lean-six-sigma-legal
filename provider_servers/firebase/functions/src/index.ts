@@ -1,11 +1,12 @@
 import {initializeApp} from "firebase-admin/app";
 import {getAuth} from "firebase-admin/auth";
-import {FieldValue, Firestore, getFirestore, Timestamp} from "firebase-admin/firestore";
+import {DocumentSnapshot, FieldValue, Firestore, getFirestore, Timestamp, Transaction} from "firebase-admin/firestore";
 import {getStorage} from "firebase-admin/storage";
 import {defineSecret} from "firebase-functions/params";
 import {onRequest} from "firebase-functions/v2/https";
 import {randomUUID, timingSafeEqual} from "node:crypto";
 import {Actor, TeamRecord, AuthorizationError, applyChanges, projectRecords, authorizeFile} from "../../../shared/item_authorization";
+import {fitsFields, isPacked, pack, partCount, readPacked, writePacked} from "./stored_json";
 
 initializeApp();
 
@@ -17,7 +18,7 @@ const version = 1;
 // compares it with the revision it needs and asks the owner to redeploy a
 // server that is behind. Raise it for every change deployed servers must pick
 // up, and add that change to Server updates in provider_protocol/README.md.
-const kitRevision = 1;
+const kitRevision = 2;
 const maxPayloadBytes = 12 * 1024 * 1024;
 const signedUrlLifetimeMs = 5 * 60 * 1000;
 
@@ -133,6 +134,12 @@ async function authorizeAttachment(db: Firestore, uid: string, data: Json, actio
   return path;
 }
 
+/** A team record as it was saved: its body as fields, or as text. */
+async function teamRecord(tx: Transaction, doc: DocumentSnapshot): Promise<TeamRecord> {
+  const {json_gzip, json_parts, ...record} = object(doc.data());
+  return (isPacked(doc) ? {...record, body: await readPacked(tx, doc)} : record) as unknown as TeamRecord;
+}
+
 async function teamRecords(db: Firestore, uid: string, workspaceId: string,
   changes?: unknown, path?: string, action: "read" | "write" | "delete" = "read"): Promise<unknown> {
   return db.runTransaction(async tx => {
@@ -150,13 +157,19 @@ async function teamRecords(db: Firestore, uid: string, workspaceId: string,
       owner: member.get("role") === "owner", canEdit: member.get("can_edit") !== false,
       canDelete: member.get("can_delete") === true, name: member.get("display_name") || "Member"};
     const rows = await tx.get(workspaceRef.collection("records_v2"));
-    const records = new Map(rows.docs.map(doc => [doc.id, doc.data() as unknown as TeamRecord]));
+    const records = new Map(await Promise.all(rows.docs.map(async doc => [doc.id, await teamRecord(tx, doc)] as const)));
     if (path) return authorizeFile(records, actor, path, action);
     const updated = changes === undefined ? records : applyChanges(records, changes, actor, workspaceId,
       String(workspace.get("name")), new Date().toISOString());
     if (changes !== undefined) {
+      const partsBefore = new Map(rows.docs.map(doc => [doc.id, partCount(doc)]));
       for (const [id, record] of updated) {
-        if (record !== records.get(id)) tx.set(workspaceRef.collection("records_v2").doc(id), record);
+        if (record === records.get(id)) continue;
+        const {body, ...rest} = record;
+        const json = JSON.stringify(body);
+        const asFields = fitsFields(body, json);
+        writePacked(tx, workspaceRef.collection("records_v2").doc(id), asFields ? record : rest,
+          asFields ? [] : await pack(json), partsBefore.get(id) ?? 0);
       }
     }
     return projectRecords(updated, actor, workspaceId, String(workspace.get("name")));
@@ -332,16 +345,27 @@ async function execute(db: Firestore, operation: string, data: Json, uid: string
     case "push_personal_snapshot": {
       const vaultId = required(data, "vault_id", 100);
       await personalMember(db, uid, vaultId);
-      const payload = object(data.payload);
-      if (Buffer.byteLength(JSON.stringify(payload)) > maxPayloadBytes) throw new ApiError(413, "payload_too_large", "Snapshot is too large.");
-      await db.collection("personal_vaults").doc(vaultId).collection("snapshots").doc(uid).set({user_id: uid, payload, updated_at: now});
+      const json = JSON.stringify(object(data.payload));
+      if (Buffer.byteLength(json) > maxPayloadBytes) throw new ApiError(413, "payload_too_large", "Snapshot is too large.");
+      const pieces = await pack(json);
+      const ref = db.collection("personal_vaults").doc(vaultId).collection("snapshots").doc(uid);
+      await db.runTransaction(async (tx) => {
+        const [before] = await tx.getAll(ref, {fieldMask: ["json_parts"]});
+        writePacked(tx, ref, {user_id: uid, updated_at: now}, pieces, partCount(before));
+      });
       return {saved: true};
     }
     case "pull_personal_snapshots": {
       const vaultId = required(data, "vault_id", 100);
       await personalMember(db, uid, vaultId);
-      const rows = await db.collection("personal_vaults").doc(vaultId).collection("snapshots").get();
-      return rows.docs.map((doc) => ({user_id: doc.get("user_id"), payload: doc.get("payload")}));
+      return db.runTransaction(async (tx) => {
+        const rows = await tx.get(db.collection("personal_vaults").doc(vaultId).collection("snapshots"));
+        // Kits before revision 2 saved the payload as fields.
+        return Promise.all(rows.docs.map(async (doc) => ({
+          user_id: doc.get("user_id"),
+          payload: isPacked(doc) ? await readPacked(tx, doc) : doc.get("payload"),
+        })));
+      }, {readOnly: true});
     }
     case "initialize_workspace": {
       assertSetup(data);
@@ -505,7 +529,8 @@ async function execute(db: Firestore, operation: string, data: Json, uid: string
 }
 
 export const sixSigmaApi = onRequest(
-  {secrets: [clientKey, setupToken], timeoutSeconds: 60, memory: "512MiB"},
+  // A large backup can take minutes to arrive over a phone's connection.
+  {secrets: [clientKey, setupToken], timeoutSeconds: 300, memory: "512MiB"},
   async (req, res) => {
     res.set("Cache-Control", "no-store");
     try {

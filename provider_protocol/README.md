@@ -45,6 +45,19 @@ Success and failure envelopes are stable:
   refresh-token hashes, or another user's refresh token.
 - Enforce HTTPS outside loopback development.
 
+## Private backups
+
+`push_personal_snapshot` takes `{"vault_id","payload"}` and replaces the
+backup this device sent before. `pull_personal_snapshots` takes `{"vault_id"}`
+and returns `[{"user_id","payload"}]`, one for each device of the vault.
+
+`payload` is a person's whole work in one JSON object. Accept up to 12 MB of
+it, answer `413 payload_too_large` above that, and return it exactly as it was
+sent. It can hold any JSON: lists inside lists, lists of many thousands of
+numbers, and names that are empty or look like `__this__`. If a database sets
+narrower limits, as Firestore does, store the text instead. The `body` of a
+team record can hold the same.
+
 ## Team records
 
 Team workspaces sync record by record. `pull_shared_records` takes
@@ -87,6 +100,7 @@ removed, so a retried revoke completes. `cancel_workspace_invite`
 
 `kit_revision` is optional. It is the newest server change below that the
 server has; report a revision only when the server has every change up to it.
+A change marked for one kit does not concern other servers.
 When a server reports a lower revision, or none, the app asks the server's
 owner once per change to update it, and Settings keeps a reminder until the
 server reports the revision or the owner marks it as updated.
@@ -94,6 +108,7 @@ server reports the revision or the owner marks it as updated.
 | Revision | Date | Change |
 | --- | --- | --- |
 | 1 | December 19, 2026 | Check an invitation's issuer again on redemption, and withdraw a member's unused invitations when they are removed or lose `can_invite`. |
+| 2 | December 28, 2026 | Firebase kit only: store every private backup of up to 12 MB, and team items above 1 MB. The kit failed at both. |
 
 The machine-readable operation and schema contract is in `openapi.yaml`.
 Reference implementations live in `provider_servers/firebase` and

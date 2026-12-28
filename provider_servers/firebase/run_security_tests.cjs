@@ -47,7 +47,7 @@ function run(args = process.argv.slice(2)) {
     const child = spawnSync(process.execPath, [cli,
       'emulators:exec', '--config', 'firebase.emulator.json',
       '--project', 'demo-six-sigma-team-qc', '--only', 'auth,firestore',
-      'node functions/test/team_security_emulator.cjs',
+      'node --test functions/test/team_security_emulator.cjs functions/test/backup_storage_emulator.cjs',
     ], {
       cwd: __dirname,
       env: emulatorEnvironment(process.env, configDirectory),
