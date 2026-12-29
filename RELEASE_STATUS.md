@@ -1,4 +1,4 @@
-# Release status: December 28, 2026
+# Release status: December 29, 2026
 
 This page is not a store release announcement or a security certification.
 
@@ -33,6 +33,19 @@ checklist. Permissions cannot recall copies a member has already downloaded,
 exported or backed up.
 
 The mobile app retains private cloud backups and Team Workspaces. Database administrators should review historical personal-vault memberships and invitations from earlier releases.
+
+## December 29 due dates and reminders
+
+From the next app version, saved items can have a due date. The date is one more
+field of the item, which every reference provider stores and returns as it is, so
+no server has to be updated. An app from before does not know the field and drops
+it when it saves such an item. Update the app on all devices of a team.
+
+Reminders are planned on each device. No push service or server is involved. The
+[privacy policy](https://nwiechman.github.io/lean-six-sigma-legal/privacy.html#permissions)
+says what an alert shows, and the
+[start page](https://nwiechman.github.io/lean-six-sigma-legal/#reminders) what to do
+when one does not come.
 
 ## December 28 Firebase backups
 
