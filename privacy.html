@@ -36,6 +36,7 @@
         <nav class="section-nav" aria-label="Privacy sections">
           <a href="#purchases">Mobile purchases</a>
           <a href="#cloud">Cloud backups and teams</a>
+          <a href="#offline-sharing">Sharing without a database</a>
           <a href="#ai">AI and recordings</a>
           <a href="#permissions">Reminders and permissions</a>
           <a href="#retention">Delete or export data</a>
@@ -95,6 +96,8 @@
             Personal Connection backs up your personal work to a database you control.
             Team Workspaces share records and project-board content with authorized members.
             Cloud connections use their own provider credentials and permissions.
+            A Team Workspace also works without a connection: see
+            <a href="#offline-sharing">Sharing work without a database</a>.
           </p>
           <p>
             When you configure a Personal or Team Workspace, the App sends
@@ -185,8 +188,50 @@
           </p>
         </section>
 
+        <section id="offline-sharing">
+          <h2><span>05</span> Sharing work without a database</h2>
+          <p>
+            From a Team Workspace you can hand work to other people directly:
+            one item, a project, or everything in that workspace. This is
+            optional and needs no account, server, or connection to the
+            publisher. Nothing is shared until you start it, and the publisher
+            receives nothing of it. You choose how it travels:
+          </p>
+          <ul>
+            <li><strong>As a file.</strong> The App writes a JSON file, or a ZIP file when recordings and photos go along, and opens the share menu of your device. The app you choose there, such as your messages, your email, or a cloud drive, carries the file under its own terms and privacy policy.</li>
+            <li><strong>By touch (NFC).</strong> You hold two Android phones together, and the work goes straight from one to the other, without the internet. Your phone gives a share to another phone only while the App has its sharing page open.</li>
+            <li><strong>As a QR code, or a series of them.</strong> Anyone who can see your screen can scan them.</li>
+          </ul>
+          <p>
+            A share holds the work you selected with its due dates, the
+            projects it is filed in, the name of the workspace, the display name
+            you use in the App, and the names of the people who wrote on the
+            project board. The App never puts API keys, passwords, database
+            addresses, invitations, permissions, or settings into it. It also
+            looks through the work itself for keys and passwords, and leaves out
+            an item in which it finds one. This check cannot recognize every
+            secret or confidential text. Work you marked as device-only stays
+            out unless you add it to that share.
+          </p>
+          <p>
+            <strong>A share is not encrypted.</strong> Whoever has it can read
+            it, keep it, change it, and pass it on, and you cannot take it back.
+            Give it only to people who may have this information.
+          </p>
+          <p>
+            Work of others comes in only when you open their file, scan their
+            code, or hold the phones together. The App then shows what is in it,
+            and adds it after you confirm, to a Team Workspace you choose. It
+            never goes into your personal work. To recognize a newer version of
+            the same item, the App keeps check values of the versions you sent
+            and received on your device. Shared files stay in the App's temporary
+            storage until a later share, Clear data, or your device removes
+            them.
+          </p>
+        </section>
+
         <section id="ai">
-          <h2><span>05</span> Optional AI providers</h2>
+          <h2><span>06</span> Optional AI providers</h2>
           <p>
             The default Explain this option generates an app-based explanation
             on the device without sending inputs or results to an AI provider.
@@ -257,7 +302,7 @@
         </section>
 
         <section id="purchases">
-          <h2><span>06</span> Purchases and entitlement verification</h2>
+          <h2><span>07</span> Purchases and entitlement verification</h2>
           <p>
             Google Play processes Pro Unlock payments on Android devices.
             The App uses RevenueCat to verify, restore,
@@ -286,9 +331,10 @@
         </section>
 
         <section id="permissions">
-          <h2><span>07</span> Device permissions and hardware</h2>
+          <h2><span>08</span> Device permissions and hardware</h2>
           <ul>
-            <li><strong>Camera:</strong> used only for user-initiated data capture, document capture, invite scanning, or credential scanning.</li>
+            <li><strong>Camera:</strong> used only for user-initiated data capture, document capture, and scanning an invitation, a credential, or work that somebody shares as a QR code.</li>
+            <li><strong>NFC:</strong> used only on the pages where you share or receive work by touch. The App does not read payment cards, badges, or other tags, and it works the same without NFC.</li>
             <li><strong>Microphone:</strong> used only for user-initiated audio notes and meeting recordings when compatible hardware is available. A recording you start goes on while the App is in the background or your device is locked, until you stop it. Your device shows that the microphone is in use.</li>
             <li><strong>Notifications:</strong> used for reminders, sync status, team-workspace activity, AI completion, and what happens to a recording while the App is in the background. Android also shows required foreground-service notifications while a recording runs, while an AI tab response is generated, and while a recording is transcribed or summarized.</li>
             <li><strong>Reminders of due dates:</strong> planned on your device, without a server of ours. An alert shows the name of the item it is about, also on the lock screen unless your device hides it there. A due date is part of its item: it syncs, is shared, is backed up, and is deleted with it. Android may show a reminder up to an hour late unless you allow exact times in the settings of your device. Settings &gt; Notifications in the App switches reminders off.</li>
@@ -305,12 +351,13 @@
         </section>
 
         <section id="sharing">
-          <h2><span>08</span> How information is shared</h2>
+          <h2><span>09</span> How information is shared</h2>
           <p>The App shares or transmits information only as needed for:</p>
           <ul>
             <li>Services that you configure, including your selected database and AI provider.</li>
             <li>Google Play and RevenueCat for entitlement verification, and the optional private publisher purchase-status mirror for purchase support.</li>
             <li>Workspace members with whom you intentionally share content.</li>
+            <li>People to whom you hand work yourself, as a file, by touch, or as a QR code.</li>
             <li>Exports, email drafts, print jobs, or operating-system share actions that you initiate.</li>
             <li>Compliance with applicable law or protection of rights and safety when legally required.</li>
           </ul>
@@ -322,7 +369,7 @@
         </section>
 
         <section id="retention">
-          <h2><span>09</span> Retention, deletion, and control</h2>
+          <h2><span>10</span> Retention, deletion, and control</h2>
           <p>
             Settings &gt; Demos &amp; data &gt; Clear data removes selected
             personal work and associated local attachments, and offers removal
@@ -348,7 +395,8 @@
             are controlled by the owner of the database you connected. Removing
             a connection or revoking a team member does not
             automatically delete copies already downloaded, exported, or backed
-            up. Requests concerning data in a third-party or
+            up, and nothing in the App can delete work you handed to somebody.
+            Requests concerning data in a third-party or
             organization-owned database should be directed to that database owner.
           </p>
           <p>
@@ -372,7 +420,7 @@
         </section>
 
         <section id="diagnostics">
-          <h2><span>10</span> Local diagnostics</h2>
+          <h2><span>11</span> Local diagnostics</h2>
           <p>
             Runtime errors may be retained in a count- and size-limited history
             in app-private storage. The App redacts values resembling
@@ -383,7 +431,7 @@
         </section>
 
         <section id="security">
-          <h2><span>11</span> Security</h2>
+          <h2><span>12</span> Security</h2>
           <p>
             The App uses platform-protected credential storage, HTTPS for its
             built-in cloud endpoints, authenticated requests and provider-side
@@ -401,8 +449,8 @@
             encryption with a device-held key. Other app-private work data
             benefits from Android's storage isolation and device security. Keep
             Android updated and use a strong screen lock. JSON and ZIP exports,
-            including files in a chosen local backup folder, contain readable work
-            data. A folder synchronized by another app may upload those files,
+            including shares and files in a chosen local backup folder, contain
+            readable work data. A folder synchronized by another app may upload those files,
             including device-only records. Choose protected storage for exports
             and avoid shared or automatically synchronized folders for restricted
             material. See <a href="https://developer.android.com/training/data-storage/app-specific">Android app-specific storage</a>
@@ -419,7 +467,7 @@
         </section>
 
         <section id="children">
-          <h2><span>12</span> Children</h2>
+          <h2><span>13</span> Children</h2>
           <p>
             Lean Six Sigma Toolbox is a professional productivity tool and is not directed
             to children under 13. The publisher does not knowingly solicit
@@ -428,7 +476,7 @@
         </section>
 
         <section id="international">
-          <h2><span>13</span> International processing and your rights</h2>
+          <h2><span>14</span> International processing and your rights</h2>
           <p>
             Services you choose may process information in countries other than
             your own. Depending on your location, you may have rights to access,
@@ -442,7 +490,7 @@
         </section>
 
         <section id="changes">
-          <h2><span>14</span> Changes to this policy</h2>
+          <h2><span>15</span> Changes to this policy</h2>
           <p>
             This policy may be updated when the App, its providers, or legal
             requirements change. The effective date at the top of this page
