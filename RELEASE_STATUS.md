@@ -34,6 +34,22 @@ exported or backed up.
 
 The mobile app retains private cloud backups and Team Workspaces. Database administrators should review historical personal-vault memberships and invitations from earlier releases.
 
+## December 29 sharing from phone to phone, and bent map paths
+
+From the next app version, a team can pass work around without a database: as a
+file, by touch between two Android phones, or as a QR code. No server is
+involved, so none has to be updated. Everybody who sends or receives work this
+way needs that version. The
+[privacy policy](https://nwiechman.github.io/lean-six-sigma-legal/privacy.html#offline-sharing)
+says what a share holds, and the
+[start page](https://nwiechman.github.io/lean-six-sigma-legal/#share-work) how to
+send and receive one.
+
+Walking paths on a spaghetti map can have bends from that version on. Servers
+store such a map like any other item and need no update. An app from before
+cannot open it, and leaves its data as it is. Maps without bends open in both.
+Update the app on all devices of a team.
+
 ## December 29 due dates and reminders
 
 From the next app version, saved items can have a due date. The date is one more
