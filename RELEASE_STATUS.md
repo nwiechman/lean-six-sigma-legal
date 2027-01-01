@@ -1,4 +1,4 @@
-# Release status: December 29, 2026
+# Release status: January 1, 2027
 
 This page is not a store release announcement or a security certification.
 
@@ -33,6 +33,21 @@ checklist. Permissions cannot recall copies a member has already downloaded,
 exported or backed up.
 
 The mobile app retains private cloud backups and Team Workspaces. Database administrators should review historical personal-vault memberships and invitations from earlier releases.
+
+## January 1 printing and files are free
+
+From the next app version, printing a piece of work and saving it as a PDF, a
+Markdown file or a text file are part of the free version. An app from before
+asks for Pro Unlock there. Handing items and projects from phone to phone is
+free as well, from any workspace into any workspace. Only a whole workspace at
+once takes Pro Unlock and a team workspace on both phones. The
+[start page](https://nwiechman.github.io/lean-six-sigma-legal/#print-files)
+says where to find printing and the files. No server is involved, so none has
+to be updated.
+
+From that version, each belt has 50 daily quizzes of its own, from White to
+Master Black. The first 20 of each belt are free, and Pro Unlock opens the
+rest.
 
 ## December 29 sharing from phone to phone, and bent map paths
 
