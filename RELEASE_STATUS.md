@@ -1,4 +1,4 @@
-# Release status: January 1, 2027
+# Release status: January 2, 2027
 
 This page is not a store release announcement or a security certification.
 
@@ -33,6 +33,24 @@ checklist. Permissions cannot recall copies a member has already downloaded,
 exported or backed up.
 
 The mobile app retains private cloud backups and Team Workspaces. Database administrators should review historical personal-vault memberships and invitations from earlier releases.
+
+## January 2 ten more tools, and note templates
+
+From the next app version the app has ten more tools. A 5S and process audit,
+line balance, changeover, kanban and reorder point, and a decision matrix are
+part of the free version. A control plan, an EWMA / CUSUM chart, a value stream
+map, attribute agreement and reliability (Weibull) take Pro Unlock. There are
+also 25 note templates, which are free.
+
+What is made with them is stored like any other chart, calculation or note, so
+no server has to be updated. An app from before keeps such a chart or
+calculation but cannot open it. Update the app on all devices of a team.
+
+The [privacy policy](https://nwiechman.github.io/lean-six-sigma-legal/privacy.html#local-data)
+now names what you enter about other people, such as who owns a check or how
+well somebody judges parts. The
+[terms](https://nwiechman.github.io/lean-six-sigma-legal/terms.html#purpose) say
+that an audit score, a control plan or a reliability result is not a certificate.
 
 ## January 1 printing and files are free
 
